@@ -4,7 +4,7 @@ One binary, `cmd/beef-gen`, mirroring the subtx-generator push-emitter
 skeleton (dial with exponential backoff, ticker-paced emissions, reconnect on
 write error, `sent=N` summary).
 
-Per emission it builds one BRC-148 **submission record** via
+Per emission it builds one **submission record** (BRC-148, BRC-149) via
 `shard-common/objfmt`: `EncodeBEEFRecord(topics, object)` → self-verify with
 `BEEFRecordSize` → single TCP write. The proxy carries the record as one
 FrameVer 0x09 frame at any topic count, delivering its first topic through
