@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">beef-generator: test traffic for the BEEF object plane</title>
+  <desc id="d">beef-gen takes a topic list and an object, builds one submission record for each emission, checks it and writes it over TCP to a shard-proxy ingress port. The object plane carries each record as one frame and delivers it to consumers under its first topic.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+    <rect width="960" height="400" fill="#000000"/>
+
+  <!-- inputs -->
+  <rect class="box" x="24" y="64" width="170" height="86" rx="12"/>
+  <text class="h" x="40" y="94">Topic list</text>
+  <text class="s" x="40" y="114">the names given</text>
+  <text class="s" x="40" y="131">with -topics</text>
+
+  <rect class="box" x="24" y="208" width="170" height="104" rx="12"/>
+  <text class="h" x="40" y="238">Object</text>
+  <text class="s" x="40" y="258">seeded bytes behind a</text>
+  <text class="s" x="40" y="275">BEEF marker, or the</text>
+  <text class="s" x="40" y="292">BRC-62 example</text>
+
+  <path class="line" d="M194 107H220V160H246" marker-end="url(#a)"/>
+  <path class="line" d="M194 260H220V212H246" marker-end="url(#a)"/>
+
+  <!-- beef-gen -->
+  <rect class="key" x="250" y="100" width="190" height="172" rx="12"/>
+  <text class="w" x="266" y="134">beef-gen</text>
+  <text class="wb" x="266" y="158">one submission record</text>
+  <text class="wb" x="266" y="175">for each emission:</text>
+  <text class="wb" x="266" y="192">builds it, checks it,</text>
+  <text class="wb" x="266" y="209">writes it once</text>
+
+  <path class="line" d="M440 186H566" marker-end="url(#a)"/>
+  <text class="lab" x="452" y="178">submission record</text>
+  <text class="lab" x="452" y="204">over TCP</text>
+
+  <!-- ingress -->
+  <rect class="box" x="570" y="143" width="160" height="86" rx="12"/>
+  <text class="h" x="586" y="173">shard-proxy</text>
+  <text class="s" x="586" y="193">the open tx port, or</text>
+  <text class="s" x="586" y="210">the BEEF lane</text>
+
+  <!-- plane and consumers -->
+  <path class="plane" d="M730 186H755V107H776" marker-end="url(#b)"/>
+  <rect class="box" x="780" y="64" width="156" height="86" rx="12"/>
+  <text class="h" x="796" y="94">Object plane</text>
+  <text class="s" x="796" y="114">carries each record</text>
+  <text class="s" x="796" y="131">as one frame</text>
+
+  <path class="plane" d="M858 150V222" marker-end="url(#b)"/>
+  <rect class="box" x="780" y="226" width="156" height="86" rx="12"/>
+  <text class="h" x="796" y="256">Consumers</text>
+  <text class="s" x="796" y="276">receive it under</text>
+  <text class="s" x="796" y="293">its first topic</text>
+
+  <text class="lab" x="24" y="360">Every synthetic object is unique, so the ingress never drops generator traffic as a duplicate.</text>
+</svg>

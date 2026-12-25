@@ -11,6 +11,8 @@ Traffic generator for the BRC-148 BEEF object plane: `beef-gen` submits BEEF
 submission records (topic list + BEEF object) to a shard-proxy ingress port:
 the open tx port (8725) or the dedicated BEEF lane (8728).
 
+![beef-gen builds a submission record from a topic list and an object and writes it to a shard-proxy ingress port; the object plane carries it to consumers.](docs/figures/beef-gen.svg)
+
 It is the **reference producer** for the
 [BRC-149](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0149.md)
 submission-record format on the
