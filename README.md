@@ -42,7 +42,8 @@ detailed design and rationale in the
 ## Requirements
 
 - Go 1.26.2 or later
-- A reachable shard-proxy ingress port
+- A reachable shard-proxy TCP ingress port: the tx port over TCP (the proxy's
+  `-tcp-listen-port`, off by default) or the BEEF lane (`-beef-listen-port`)
 
 ## Releases
 
